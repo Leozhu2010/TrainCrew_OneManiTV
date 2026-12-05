@@ -1,0 +1,13 @@
+{
+  "StatusUrl": "http://127.0.0.1:50310/status",
+  "StatusPollSeconds": 1,
+  "StatusContract": ["connected", "stateAvailable", "gameScreen", "isOneman", "speedKph", "isStopped", "nextStaName", "stopPosName", "doorDir", "carCount", "allClose", "cameraAvailable", "lastError"],
+  "DrivingBlackout": true,
+  "MinimizeWhenDriving": false,
+  "CameraUrls": ["http://127.0.0.1:50310/stream/1", "http://127.0.0.1:50310/stream/2", "http://127.0.0.1:50310/stream/3"],
+  "FitMode": "UniformToFill",
+  "HorizontalOffsets": [0, 0, 0],
+  "Widths": [1, 1, 1],
+  "DisplayIndex": 0,
+  "Fullscreen": true
+}

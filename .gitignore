@@ -1,0 +1,44 @@
+# ---- Build output ----
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+*.pdb
+*.cache
+
+# ---- Local toolchain caches ----
+.dotnet-home/
+.nuget/
+
+# ---- Game installation copy (never redistribute) ----
+TRAIN_CREW_Prologue/
+
+# ---- Official MOD SDK (its ReadMe forbids redistributing the folder) ----
+TrainCrewInputEn/
+
+# ---- Local investigation / staging folders ----
+_bepinex_stage/
+_interop_inspect/
+latest-check/
+probe/
+
+# ---- Logs and ad-hoc diagnostics ----
+*.log
+build.log
+plugin-build.log
+plugin-framework.log
+interop-inspect.log
+interop-targets.log
+
+# ---- Screenshots and captured frames ----
+*.png
+*.jpg
+*.jpeg
+
+# ---- Release output (distribute via GitHub Releases, not the repo) ----
+dist/
+*.zip
+
+# ---- Personal notes ----
+prompt.txt

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(MSBuildThisFileDirectory)..\..\lib\BepInEx</BepInExDir>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(BepInExDir)\interop</InteropDir>
+    <HasPluginReferences Condition="Exists('$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll') and Exists('$(BepInExDir)\core\Il2CppInterop.Runtime.dll') and Exists('$(InteropDir)\UnityEngine.CoreModule.dll') and Exists('$(InteropDir)\Il2Cppmscorlib.dll')">true</HasPluginReferences>
+    <TargetFramework Condition="'$(HasPluginReferences)' == 'true'">net6.0</TargetFramework>
+    <TargetFramework Condition="'$(HasPluginReferences)' != 'true'">netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Http\TrainCrewCCTV.Server.Http.csproj" />
+    <Compile Remove="Runtime\**\*.cs" />
+    <Compile Remove="PluginSettings.cs" />
+  </ItemGroup>
+  <!-- Buildable adapter/core without game assemblies. The actual Unity plugin entry is included only when real references are supplied. -->
+  <ItemGroup Condition="'$(HasPluginReferences)' == 'true'">
+    <Reference Include="BepInEx.Core"><HintPath>$(BepInExDir)\core\BepInEx.Core.dll</HintPath></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(BepInExDir)\core\Il2CppInterop.Runtime.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(InteropDir)\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(InteropDir)\Il2Cppmscorlib.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(InteropDir)\Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule" Condition="Exists('$(InteropDir)\UnityEngine.ImageConversionModule.dll')"><HintPath>$(InteropDir)\UnityEngine.ImageConversionModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.IMGUIModule" Condition="Exists('$(InteropDir)\UnityEngine.IMGUIModule.dll')"><HintPath>$(InteropDir)\UnityEngine.IMGUIModule.dll</HintPath></Reference>
+    <Compile Include="Runtime\**\*.cs" />
+  </ItemGroup>
+  <Target Name="WarnMissingPluginReferences" BeforeTargets="Build" Condition="'$(HasPluginReferences)' != 'true'">
+    <Message Importance="high" Text="BepInEx/Unity references not found. Building adapter/core only; set BepInExDir and GameManagedDir to compile Runtime plugin entry." />
+  </Target>
+</Project>
