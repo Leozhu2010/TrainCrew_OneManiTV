@@ -8,6 +8,22 @@
 > 本项目不修改游戏本体，不读取或改写官方 `TrainCrewInput.dll`，仅通过 BepInEx 插件读取
 > 公开的运行时状态并在内存中渲染画面。
 
+## 二次创作声明 / 二次創作である事の明記
+
+**本作品是 TRAIN CREW 的二次创作（ファン制作の MOD / 二次創作ツール）。**
+
+TRAIN CREW 及其相关素材的著作权归 **溝月レイル / Acty** 所有。本项目与著作权人无隶属或
+背书关系，按官方指引在此注明二次创作属性。
+
+本仓库保证：
+
+- 不包含游戏本体、游戏素材或官方 SDK 文件
+- 不修改游戏本体文件
+- 未分析或修改 `TrainCrewInput.dll`，遵循官方 SDK 使用条款
+- 不转载官方 MOD 开发包（`TrainCrewInputEn`）的整个文件夹
+
+依官方说明，本工具不得用于违反公序良俗、违法或政治主张的用途。
+
 ---
 
 ## 特性
@@ -243,11 +259,30 @@ TrainCrewCCTV/
 
 ## 免责声明
 
-- 本项目与 TRAIN CREW 的开发者（溝月レイル / Acty）无关，未获其背书。
+- 本项目是 TRAIN CREW 的**二次创作**，与开发者（溝月レイル / Acty）无关，未获其背书。
 - 不包含、不修改、不分发任何游戏本体文件或官方 SDK。
+- 开源许可证仅约束本仓库的代码，**不构成任何游戏使用授权**；使用前请自行确认游戏方条款。
 - 使用者需自行拥有正版游戏，并自行承担使用风险。
-- 请勿将本工具用于任何违反游戏服务条款的用途。
 
 ## 许可证
 
-源代码以 MIT 许可证发布，详见 [LICENSE](LICENSE)。
+本仓库源代码以 **GNU Lesser General Public License v3.0（LGPL-3.0）** 发布。
+
+```
+Copyright (C) 2025 TrainCrew CCTV contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Lesser General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/>.
+```
+
+许可证全文见 [LICENSE](LICENSE)，官方文本见
+<https://www.gnu.org/licenses/lgpl-3.0.html>。
