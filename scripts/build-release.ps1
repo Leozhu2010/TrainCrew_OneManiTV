@@ -77,19 +77,55 @@ Copy-Item (Join-Path $legacyBin 'TrainCrewCCTV.LegacyClient.exe.config') $legacy
 Write-Host "==> 复制文档与脚本" -ForegroundColor Cyan
 Copy-Item (Join-Path $repoRoot 'README.md') $dist -Force
 Copy-Item (Join-Path $repoRoot 'LICENSE') $dist -Force -ErrorAction SilentlyContinue
-Copy-Item (Join-Path $repoRoot 'scripts\install.ps1') $dist -Force
+Copy-Item (Join-Path $repoRoot 'scripts\install-all.ps1') $dist -Force
+Copy-Item (Join-Path $repoRoot 'scripts\install.bat') $dist -Force
+
+# Windows PowerShell 5.1 会把无 BOM 的 UTF-8 脚本按本地代码页读取，
+# 中文注释与字符串会变成乱码并引发语法错误。分发前统一补上 UTF-8 BOM。
+$utf8Bom = New-Object System.Text.UTF8Encoding($true)
+foreach ($file in @('install-all.ps1')) {
+    $path = Join-Path $dist $file
+    $text = [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
+    [System.IO.File]::WriteAllText($path, $text, $utf8Bom)
+}
+Write-Host "    已为分发脚本写入 UTF-8 BOM" -ForegroundColor DarkGray
 
 $readme = @"
 TrainCrew CCTV $Version
 =================================
 
-BepInEx\plugins\TrainCrewCCTV\   插件（复制到游戏 BepInEx\plugins\）
-Client\                          WPF 客户端（需要 .NET 8 Desktop Runtime）
-LegacyClient\                    WinForms 兼容客户端（.NET Framework 4.5.2）
-install.ps1                      一键安装脚本
+【怎么装】
 
-安装：
-  .\install.ps1 -GamePath "D:\SteamLibrary\steamapps\common\TRAIN_CREW_Prologue"
+  最简单：双击 install.bat
+
+  它做的事：
+    - 自动查找 TRAIN CREW 游戏目录
+    - 检查 BepInEx 6 IL2CPP 是否已安装
+    - 把插件复制到 BepInEx\plugins\TrainCrewCCTV\
+    - 检查 .NET 8 运行时
+
+  不需要 Visual Studio，也不需要编译。插件已经是编译好的 DLL。
+
+【如果还没装 BepInEx】
+
+  1. 打开 https://builds.bepinex.dev/projects/bepinex_be
+  2. 下载 Build 793 的 Unity.IL2CPP-win-x64 压缩包
+  3. 把 zip 放到本目录，然后运行：
+       install.bat -BepInExZip ".\BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793.zip"
+     或直接解压到游戏根目录后再双击 install.bat
+
+【装完之后】
+
+  启动一次游戏，等待 BepInEx 生成 interop（首次 1-3 分钟），
+  看到主菜单后退出，再启动游戏即可。
+
+  浏览器打开： http://127.0.0.1:50310/
+
+【目录说明】
+
+  BepInEx\plugins\TrainCrewCCTV\   插件本体
+  Client\                          WPF 客户端（需要 .NET 8 Desktop Runtime）
+  LegacyClient\                    WinForms 兼容客户端（.NET Framework 4.5.2，Vista 可用）
 
 详细说明见 README.md
 "@

@@ -1,0 +1,15 @@
+<Project>
+
+  <PropertyGroup>
+    <!--
+      仓库使用 SHA-256 对象格式时，SourceLink 的 GitHub 集成会因提交哈希是 64 字符
+      而非 40 字符而报 "不是有效的提交哈希"。本项目不发布 NuGet 包，也不需要源码链接，
+      因此统一关闭 SourceLink 与确定性源路径。
+    -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <DeterministicSourcePaths>false</DeterministicSourcePaths>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+  </PropertyGroup>
+
+</Project>

@@ -77,17 +77,26 @@ TRAIN_CREW_Prologue\
 
 ### 2. 安装插件
 
-将发布包中的以下文件放入 `BepInEx\plugins\TrainCrewCCTV\`：
+**推荐：双击 `install.bat`（无需 Visual Studio，也无需编译）**
+
+脚本会自动完成：
+
+1. 在 Steam 库中定位 `TRAIN_CREW_Prologue`
+2. 检查 BepInEx 6 IL2CPP 是否已安装
+3. 把插件复制到 `BepInEx\plugins\TrainCrewCCTV\`
+4. 检查 .NET 8 Desktop Runtime
+
+如果尚未安装 BepInEx，脚本会提示下载地址；也可以把 BepInEx 压缩包放在同一目录后执行：
+
+```powershell
+.\install-all.ps1 -BepInExZip ".\BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793.zip"
+```
+
+手动安装也可以，只需把这两个文件放入 `BepInEx\plugins\TrainCrewCCTV\`：
 
 ```
 TrainCrewCCTV.Server.Plugin.dll
 TrainCrewCCTV.Server.Http.dll
-```
-
-或在仓库根目录执行：
-
-```powershell
-.\scripts\install.ps1 -GamePath "D:\SteamLibrary\steamapps\common\TRAIN_CREW_Prologue"
 ```
 
 ### 3. 启动
